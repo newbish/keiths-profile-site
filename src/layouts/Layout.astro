@@ -1,0 +1,201 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  canonicalPath = '/',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, site.domain).toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: `${site.domain}/`,
+  jobTitle: 'Co-Managing Partner & Head of Engineering',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Tevpro',
+    url: site.social.tevpro,
+  },
+  sameAs: [site.social.github, site.social.linkedin],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0d1012" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" data-light="/favicon-light.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script is:inline>
+      (() => {
+        const system = window.matchMedia('(prefers-color-scheme: light)');
+        const favicon = document.querySelector('link[rel="icon"]');
+        const darkIcon = favicon?.getAttribute('href') || '/favicon.svg';
+        const color = document.querySelector('meta[name="theme-color"]');
+        const urlTheme = new URLSearchParams(window.location.search).get('theme');
+        let choice = urlTheme === 'light' || urlTheme === 'dark' ? urlTheme : undefined;
+
+        if (!choice) {
+          try {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'light' || saved === 'dark') choice = saved;
+          } catch {
+            // Storage can be unavailable in private browsing.
+          }
+        }
+
+        function applyTheme() {
+          const theme = choice ?? (system.matches ? 'light' : 'dark');
+          document.documentElement.dataset.theme = theme;
+          if (color) color.content = theme === 'light' ? '#faf6ef' : '#0d1012';
+          if (favicon) {
+            favicon.href = theme === 'light' ? favicon.dataset.light || '/favicon-light.svg' : darkIcon;
+          }
+        }
+
+        applyTheme();
+        system.addEventListener('change', applyTheme);
+        document.addEventListener('DOMContentLoaded', () => {
+          const toggle = document.querySelector('.theme-toggle');
+          if (!toggle) return;
+          toggle.addEventListener('click', () => {
+            choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme();
+            try {
+              localStorage.setItem('theme', choice);
+            } catch {
+              // Keep theme choice for the current page session.
+            }
+          });
+        });
+      })();
+    </script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header wrap">
+      <a class="wordmark" href="/" aria-label="Keith Kikta, home">
+        <img class="dark-only" src="/favicon.svg" alt="" width="40" height="40" />
+        <img class="light-only" src="/favicon-light.svg" alt="" width="40" height="40" />
+        <span>{site.name}</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/#built">What I’ve built</a>
+        <a href="/#companies">Experience</a>
+        <a href="/#writing">Writing</a>
+        <a href="/#personal">Outside work</a>
+        <a class="social-link" href={site.social.github} rel="me noopener noreferrer" target="_blank">
+          <Icon name="github" />
+          <span>GitHub</span>
+        </a>
+        <a class="social-link" href={site.social.linkedin} rel="me noopener noreferrer" target="_blank">
+          <Icon name="linkedin" />
+          <span>LinkedIn</span>
+        </a>
+      </nav>
+
+      <a class="contact-nav" href="/#contact">
+        Get in touch <Icon name="arrow-up-right" />
+      </a>
+
+      <button class="theme-toggle" type="button">
+        <span class="dark-only">
+          <Icon name="sun" />
+          <span class="sr-only">Switch to light mode</span>
+        </span>
+        <span class="light-only">
+          <Icon name="moon" />
+          <span class="sr-only">Switch to dark mode</span>
+        </span>
+      </button>
+    </header>
+
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+
+    <footer id="contact" class="wrap">
+      <div class="section split contact">
+        <div>
+          <p class="label">Get in touch</p>
+          <h2>
+            Have a gnarly system<br />
+            or a <span class="accent">new idea?</span>
+          </h2>
+        </div>
+
+        <div class="prose">
+          <p>
+            Whether you’re modernizing an aging application, wiring AI agents into real business
+            systems, or building something new from scratch, I’d be glad to talk through the
+            tradeoffs.
+          </p>
+          <div class="contact-actions">
+            <a
+              class="button"
+              href={site.social.tevproContact}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Talk with me at Tevpro <Icon name="arrow-up-right" />
+            </a>
+            <a
+              class="text-link"
+              href={site.social.linkedin}
+              rel="me noopener noreferrer"
+              target="_blank"
+            >
+              <Icon name="linkedin" />
+              Message on LinkedIn <Icon name="arrow-up-right" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="signoff">
+        <span>
+          {site.name} · {site.location}
+        </span>
+        <div class="signoff-links">
+          <a href={site.social.github} rel="me noopener noreferrer" target="_blank">
+            <Icon name="github" /> GitHub <Icon name="arrow-up-right" />
+          </a>
+          <a href={site.social.linkedin} rel="me noopener noreferrer" target="_blank">
+            <Icon name="linkedin" /> LinkedIn <Icon name="arrow-up-right" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

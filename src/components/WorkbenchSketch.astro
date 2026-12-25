@@ -1,0 +1,170 @@
+---
+import { Image } from 'astro:assets';
+import workbenchImg from '../assets/workbench-light.jpg';
+---
+
+<div class="workbench-sketch light-only">
+  <Image
+    src={workbenchImg}
+    alt="An ink-and-watercolor illustration of a wooden workbench with a laptop showing code, a freshly scored sourdough loaf on a cutting board, tabletop board game pieces including a bird card, wooden pawns, marbles and a polyhedral die, a coffee mug, and an open architecture notebook."
+    widths={[480, 768, 1024, 1152]}
+    sizes="(max-width: 47.99rem) min(94vw, 38rem), min(64vw, 60rem)"
+    loading="eager"
+    fetchpriority="high"
+    format="webp"
+    quality={88}
+  />
+  <button
+    type="button"
+    class="sketch-replay"
+    aria-label="Replay the warm steam rising from the sourdough loaf and coffee mug"
+    hidden
+  >
+    <svg
+      class="sketch-motion"
+      viewBox="0 0 1152 864"
+      aria-hidden="true"
+      preserveAspectRatio="none"
+      fill="none"
+    >
+      <!-- Rising steam curls above the scored sourdough boule (~x:475..555, y:305..390) -->
+      <g class="steam-group" stroke="#b8431e" stroke-linecap="round" stroke-width="2.4">
+        <path
+          class="steam-wisp"
+          style="--delay: 180ms; --dur: 3.4s"
+          d="M492 378c-9-18 11-31 2-51-6-13 5-24 10-34"
+        />
+        <path
+          class="steam-wisp"
+          style="--delay: 520ms; --dur: 3.8s"
+          d="M522 368c10-20-12-34-1-56 7-14-3-26-8-37"
+        />
+        <path
+          class="steam-wisp"
+          style="--delay: 860ms; --dur: 3.5s"
+          d="M548 380c-7-16 9-27 2-46-5-12 4-21 8-30"
+        />
+      </g>
+
+      <!-- Delicate steam curls above the coffee mug (~x:900..945, y:325..395) -->
+      <g class="steam-group" stroke="#6f533c" stroke-linecap="round" stroke-width="2">
+        <path
+          class="steam-wisp"
+          style="--delay: 340ms; --dur: 3.2s"
+          d="M908 388c-6-15 8-26 1-42-5-11 4-19 7-27"
+        />
+        <path
+          class="steam-wisp"
+          style="--delay: 720ms; --dur: 3.6s"
+          d="M934 385c7-16-8-27-1-44 4-11-3-20-6-28"
+        />
+      </g>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .workbench-sketch {
+    position: relative;
+  }
+
+  .workbench-sketch img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+
+  .sketch-replay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .sketch-replay:focus-visible {
+    outline-offset: -0.4rem;
+  }
+
+  .sketch-motion {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .steam-wisp {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    opacity: 0;
+    animation: rise-steam var(--dur, 3.4s) ease-in-out var(--delay, 0ms) 2 both;
+  }
+
+  .sketch-replay:not(.playing) .steam-wisp {
+    animation-play-state: paused;
+  }
+
+  @keyframes rise-steam {
+    0% {
+      stroke-dashoffset: 120;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    28% {
+      opacity: 0.42;
+    }
+    65% {
+      stroke-dashoffset: 0;
+      opacity: 0.34;
+    }
+    100% {
+      stroke-dashoffset: -120;
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sketch-replay {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const button = document.querySelector<HTMLButtonElement>('.sketch-replay');
+    if (!button) return;
+    const image = button.previousElementSibling as HTMLImageElement | null;
+    if (!image) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.35) return;
+        button.classList.add('playing');
+        observer.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+
+    function ready() {
+      if (!button || !image?.naturalWidth) return;
+      button.hidden = false;
+      observer.observe(button);
+    }
+
+    if (image.complete) ready();
+    else image.addEventListener('load', ready, { once: true });
+
+    button.addEventListener('click', () => {
+      button.classList.add('playing');
+      for (const animation of button.getAnimations({ subtree: true })) {
+        animation.currentTime = 0;
+        animation.play();
+      }
+    });
+  })();
+</script>

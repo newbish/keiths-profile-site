@@ -1,0 +1,321 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import WorkbenchSketch from '../components/WorkbenchSketch.astro';
+import PersonalMotif from '../components/PersonalMotif.astro';
+import heroStackDark from '../assets/hero-stack-dark.jpg';
+import { site } from '../data/site';
+---
+
+<Layout>
+  <div class="intro">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="location dark-only">
+          <span aria-hidden="true">&gt;_</span>
+          {site.hero.darkEyebrow}
+        </p>
+        <p class="byline light-only">
+          {site.hero.lightEyebrow}
+          <span>/</span>
+          {site.location}
+        </p>
+
+        <h1 id="intro-title">
+          <span class="dark-only">
+            25+ years<br />shipping systems.
+          </span>
+          <span class="light-only">
+            I build software<br />from the rack<br />
+            <em>
+              to the browser.
+              <svg viewBox="0 0 340 24" aria-hidden="true">
+                <path
+                  d="M3 20C98 5 226 -1 336 6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.6"
+                  stroke-linecap="round"></path>
+              </svg>
+            </em>
+          </span>
+
+          <span class="sr-only dark-only">{site.hero.darkEnding}</span>
+          <span
+            class="accent terminal dark-only"
+            aria-hidden="true"
+            data-opening={site.hero.darkOpening}
+          >
+            {site.hero.darkEnding}
+          </span>
+        </h1>
+
+        <p class="lead dark-only">{site.hero.darkLead}</p>
+        <p class="lead light-only">{site.hero.lightLead}</p>
+
+        <div class="actions dark-only">
+          <a class="button" href="#built">
+            See what I’ve built <Icon name="arrow-down" />
+          </a>
+          <a class="text-link" href="#writing">
+            Technical writing <Icon name="arrow-up-right" />
+          </a>
+        </div>
+
+        <div class="light-actions light-only">
+          <a class="button" href="#built">
+            What I’ve built <Icon name="arrow-down" />
+          </a>
+          <a class="text-link" href="#companies">
+            Experience &amp; stack
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-art dark-only">
+        <Image
+          src={heroStackDark}
+          alt="An isometric stack of three smoked-glass layers: a bare-metal server circuit board with warm amber LEDs below a glowing code window and an interconnected AI memory node constellation."
+          widths={[480, 720, 1024]}
+          sizes="(max-width: 47.99rem) min(96vw, 28rem), min(44vw, 34rem)"
+          loading="eager"
+          fetchpriority="high"
+          format="webp"
+          quality={90}
+        />
+      </div>
+    </section>
+
+    <WorkbenchSketch />
+  </div>
+
+  <!-- Centerpiece: What I've Built & Done -->
+  <section id="built" class="section" aria-labelledby="built-title">
+    <div class="section-header">
+      <div>
+        <p class="label">Selected work &amp; milestones</p>
+        <h2 id="built-title">
+          Things I’ve built<span class="accent">.</span>
+        </h2>
+      </div>
+      <p class="section-intro">
+        Most of my work happened behind the scenes—in data centers, financial back offices, open-source
+        libraries, and enterprise engineering teams. Here is the work I’m proudest of.
+      </p>
+    </div>
+
+    <ol class="built-grid">
+      {
+        site.accomplishments.map((item, idx) => (
+          <li class="built-card">
+            <div class="built-meta">
+              <span>{item.eyebrow}</span>
+              <span class="built-index">{String(idx + 1).padStart(2, '0')}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+            {item.proof && (
+              <a
+                class="built-proof"
+                href={item.proof.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>{item.proof.label}</span>
+                <Icon name="arrow-up-right" />
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Companies & Working Stack -->
+  <section id="companies" class="section split" aria-labelledby="companies-title">
+    <div class="prose">
+      <p class="label">Experience &amp; ventures</p>
+      <h2 id="companies-title">
+        From early web hosting<br />to modern engineering<span class="accent">.</span>
+      </h2>
+      <p>
+        I started out running web hosting, colocation racks, and business networks in Houston—learning
+        how systems behave when the hardware is yours to answer for. That foundation still shapes how
+        I architect software today.
+      </p>
+      <p>
+        Today I’m Co-Managing Partner and Head of Engineering at
+        <a href={site.social.tevpro} rel="noopener noreferrer" target="_blank">Tevpro</a>, working
+        hands-on with engineering teams on application modernization, financial systems, headless
+        commerce, and practical AI agent workflows.
+      </p>
+
+      <ul class="company-ledger" aria-label="Companies founded or helped build">
+        {
+          site.companies.map((company) => (
+            <li class="company-row">
+              <span class="company-period">{company.period}</span>
+              <div>
+                <div class="company-title-line">
+                  <h3>
+                    {company.href ? (
+                      <a href={company.href} rel="noopener noreferrer" target="_blank">
+                        {company.name} <Icon name="arrow-up-right" />
+                      </a>
+                    ) : (
+                      company.name
+                    )}
+                  </h3>
+                  <span class="company-role">{company.role}</span>
+                </div>
+                <p>{company.summary}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <aside class="toolbox" aria-labelledby="stack-title">
+      <h3 id="stack-title" class="label">Working stack</h3>
+      <dl class="stack-list">
+        {
+          site.stack.map((group) => (
+            <div>
+              <dt>{group.category}</dt>
+              <dd>{group.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="toolbox-links">
+        <a
+          class="text-link"
+          href={site.social.github}
+          rel="me noopener noreferrer"
+          target="_blank"
+        >
+          <Icon name="github" /> GitHub (@{site.social.githubHandle}) <Icon name="arrow-up-right" />
+        </a>
+        <a
+          class="text-link"
+          href={site.social.linkedin}
+          rel="me noopener noreferrer"
+          target="_blank"
+        >
+          <Icon name="linkedin" /> LinkedIn <Icon name="arrow-up-right" />
+        </a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Technical Writing -->
+  <section id="writing" class="section writing" aria-labelledby="writing-title">
+    <div>
+      <p class="label dark-only">Published at Tevpro</p>
+      <h2 id="writing-title">
+        <span class="dark-only">
+          Technical writing<span class="accent">.</span>
+        </span>
+        <span class="light-only">
+          Field notes <Icon name="spark" />
+        </span>
+      </h2>
+    </div>
+
+    <ul class="writing-list">
+      {
+        site.writing.map((article) => (
+          <li>
+            <a href={article.href} rel="noopener noreferrer" target="_blank">
+              <span class="article-topic dark-only">{article.topic}</span>
+              <div>
+                <h3>{article.title}</h3>
+                <p class="dark-only">{article.summary}</p>
+              </div>
+              <Icon name="arrow-up-right" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Outside of Work -->
+  <section id="personal" class="section split personal" aria-labelledby="personal-title">
+    <div>
+      <p class="label">Outside of work</p>
+      <h2 id="personal-title">
+        Baker. Cook.<br />
+        <span class="accent">Board gamer.</span>
+      </h2>
+      <PersonalMotif />
+    </div>
+
+    <div class="prose personal-copy">
+      <p>
+        When I step away from architecture diagrams and terminal windows, you’ll usually find me in
+        the kitchen—fermenting dough, scoring loaves of bread from scratch, and cooking for family
+        and friends.
+      </p>
+      <p>
+        I’m also big on tabletop games. I’m just as happy around a loud table playing
+        <strong>Udog</strong> as I am digging into deeper strategy and card-driven games like
+        <strong>Silver: Amulet</strong> and <strong>Wingspan</strong>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  (() => {
+    const line = document.querySelector<HTMLElement>('.terminal');
+    if (!line) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+
+    const ending = (line.textContent || '').trim();
+    const opening = line.dataset.opening || '';
+    const stages = [
+      { target: opening, interval: 62, pause: 950 },
+      { target: '', interval: 28, pause: 240 },
+      { target: ending, interval: 52, pause: 0 },
+    ];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    function finish() {
+      observer.disconnect();
+      if (timer) clearTimeout(timer);
+      if (!line) return;
+      line.textContent = ending;
+      line.classList.remove('typing');
+      reducedMotion.removeEventListener('change', finish);
+    }
+
+    function step() {
+      if (!line || !stages.length) return finish();
+      const { target, interval, pause } = stages[0];
+      const current = line.textContent || '';
+      line.textContent = target ? target.slice(0, current.length + 1) : current.slice(0, -1);
+
+      const complete = line.textContent === target;
+      line.classList.toggle('typing', !complete);
+      if (complete) stages.shift();
+      if (!stages.length) return finish();
+      timer = setTimeout(step, complete ? pause : interval);
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      timer = setTimeout(step, 220);
+    });
+
+    reducedMotion.addEventListener('change', finish);
+    line.textContent = '';
+    observer.observe(line);
+  })();
+</script>

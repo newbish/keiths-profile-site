@@ -1,0 +1,198 @@
+---
+// Subtle, scroll-triggered artisan bread & tabletop die motif next to the "Outside of work" heading.
+---
+
+<div class="personal-motif" aria-hidden="true">
+  <svg viewBox="0 0 220 82" fill="none" class="motif-svg">
+    <!-- Artisan scored sourdough boule -->
+    <g class="boule" transform="translate(8, 22)">
+      <!-- Steam wisps -->
+      <path
+        class="motif-steam s1"
+        d="M28 6c-4-7 5-12 1-19"
+        stroke="var(--color-accent)"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <path
+        class="motif-steam s2"
+        d="M44 4c4-8-5-13-1-20"
+        stroke="var(--color-accent)"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <path
+        class="motif-steam s3"
+        d="M59 8c-3-6 4-11 1-17"
+        stroke="var(--color-accent)"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+      <!-- Loaf dome -->
+      <path
+        d="M6 44c0-19 16-33 38-33s38 14 38 33c0 5-3 7-9 7H15c-6 0-9-2-9-7Z"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
+      <!-- Cross score ear -->
+      <path
+        class="score-line"
+        d="M27 21c10 4 24 4 34 0M44 13c-1 9-1 17 0 24"
+        stroke="var(--color-accent)"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      />
+      <!-- Subtle crust base line -->
+      <path
+        d="M2 51h84"
+        stroke="var(--color-rule)"
+        stroke-width="1.6"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- Connector dot -->
+    <circle cx="114" cy="54" r="2.5" fill="var(--color-rule)" />
+
+    <!-- Tabletop polyhedral die + Udog marble -->
+    <g class="tabletop" transform="translate(132, 24)">
+      <!-- D20 / icosahedron silhouette -->
+      <g class="die">
+        <polygon
+          points="24,4 44,15 44,37 24,48 4,37 4,15"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+        <polygon
+          points="24,14 35,33 13,33"
+          stroke="var(--color-accent)"
+          stroke-width="1.9"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M24 4v10M44 15l-9 18M4 15l9 18M44 37l-9-4M4 37l9-4M24 48l11-15M24 48L13 33"
+          stroke="currentColor"
+          stroke-opacity="0.45"
+          stroke-width="1.35"
+          stroke-linejoin="round"
+        />
+      </g>
+      <!-- Two wooden game marbles -->
+      <circle cx="64" cy="40" r="8" stroke="var(--color-accent)" stroke-width="2.1" />
+      <path d="M61 37a3 3 0 0 1 4-1" stroke="var(--color-accent)" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="77" cy="45" r="5" stroke="currentColor" stroke-width="1.8" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .personal-motif {
+    margin-top: 1.5rem;
+    max-width: 14.5rem;
+    color: var(--color-ink);
+  }
+
+  .motif-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .motif-steam {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    opacity: 0;
+  }
+
+  .personal-motif.in-view .motif-steam {
+    animation: motif-steam-rise 2.8s ease-in-out var(--d, 0ms) infinite;
+  }
+
+  .personal-motif .s1 {
+    --d: 0ms;
+  }
+  .personal-motif .s2 {
+    --d: 450ms;
+  }
+  .personal-motif .s3 {
+    --d: 900ms;
+  }
+
+  .die {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .personal-motif.in-view .die {
+    animation: die-settle 950ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+  }
+
+  @keyframes motif-steam-rise {
+    0% {
+      stroke-dashoffset: 28;
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    35% {
+      opacity: 0.78;
+    }
+    70% {
+      stroke-dashoffset: 0;
+      opacity: 0.5;
+    }
+    100% {
+      stroke-dashoffset: -28;
+      opacity: 0;
+      transform: translateY(-7px);
+    }
+  }
+
+  @keyframes die-settle {
+    0% {
+      transform: translateY(-10px) rotate(-26deg);
+      opacity: 0.3;
+    }
+    65% {
+      transform: translateY(1px) rotate(4deg);
+      opacity: 1;
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motif-steam {
+      stroke-dashoffset: 0;
+      opacity: 0.45;
+      animation: none !important;
+    }
+    .die {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const motif = document.querySelector('.personal-motif');
+    if (!motif) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      motif.classList.add('in-view');
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        motif.classList.add('in-view');
+        observer.disconnect();
+      },
+      { threshold: 0.45 },
+    );
+    observer.observe(motif);
+  })();
+</script>

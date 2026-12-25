@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="Page not found — Keith Kikta" canonicalPath="/404">
+  <section class="section not-found" aria-labelledby="not-found-title">
+    <p class="label">404 · Not found</p>
+    <h1 id="not-found-title">
+      Nothing at this route<span class="accent">.</span>
+    </h1>
+    <p class="lead">
+      That page doesn’t exist—or it belongs to an older corner of the web that only lives in the
+      Wayback Machine now.
+    </p>
+    <div class="actions">
+      <a class="button" href="/">
+        Back to kikta.org <Icon name="arrow-up-right" />
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found {
+    border-top: 0;
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  .not-found h1 {
+    margin-top: 0.75rem;
+  }
+</style>

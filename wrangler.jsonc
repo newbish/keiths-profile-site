@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kikta-org",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "kikta.org",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.kikta.org",
+      "custom_domain": true
+    }
+  ]
+}
