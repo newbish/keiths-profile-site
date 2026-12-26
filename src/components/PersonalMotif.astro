@@ -1,49 +1,175 @@
 ---
-// Subtle, scroll-triggered artisan bread & tabletop die motif next to the "Outside of work" heading.
+// Scroll-triggered artisan sourdough boule (rises, curls an ear, browns, steams)
+// paired with dealt tabletop cards (Silver: Amulet, Wingspan, Udog) & marbles.
 ---
 
 <div class="personal-motif" aria-hidden="true">
-  <svg viewBox="0 0 220 82" fill="none" class="motif-svg">
-    <!-- Artisan scored sourdough boule -->
-    <g class="boule" transform="translate(8, 22)">
-      <!-- Steam wisps -->
-      <path
-        class="motif-steam s1"
-        d="M28 6c-4-7 5-12 1-19"
-        stroke="var(--color-accent)"
-        stroke-width="2"
-        stroke-linecap="round"
-      />
-      <path
-        class="motif-steam s2"
-        d="M44 4c4-8-5-13-1-20"
-        stroke="var(--color-accent)"
-        stroke-width="2"
-        stroke-linecap="round"
-      />
-      <path
-        class="motif-steam s3"
-        d="M59 8c-3-6 4-11 1-17"
-        stroke="var(--color-accent)"
-        stroke-width="1.8"
-        stroke-linecap="round"
-      />
-      <!-- Loaf dome -->
-      <path
-        d="M6 44c0-19 16-33 38-33s38 14 38 33c0 5-3 7-9 7H15c-6 0-9-2-9-7Z"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linejoin="round"
-      />
-      <!-- Cross score ear -->
-      <path
-        class="score-line"
-        d="M27 21c10 4 24 4 34 0M44 13c-1 9-1 17 0 24"
-        stroke="var(--color-accent)"
-        stroke-width="2.2"
-        stroke-linecap="round"
-      />
-      <!-- Subtle crust base line -->
+  <svg viewBox="0 0 276 92" fill="none" class="motif-svg">
+    <defs>
+      <clipPath id="pm-boule-clip">
+        <path d="M6 44c0-19 16-33 38-33s38 14 38 33c0 5-3 7-9 7H15c-6 0-9-2-9-7Z" />
+      </clipPath>
+      <!-- Warm golden mid-bake gradient -->
+      <linearGradient id="pm-boule-gold" x1="44" y1="10" x2="44" y2="51" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--boule-gold-top)" />
+        <stop offset="68%" stop-color="var(--boule-gold-mid)" />
+        <stop offset="100%" stop-color="var(--boule-gold-base)" stop-opacity="0.15" />
+      </linearGradient>
+      <!-- Deep hearth-baked crust browning from the top crown -->
+      <radialGradient
+        id="pm-boule-crust"
+        cx="44"
+        cy="17"
+        r="38"
+        fx="44"
+        fy="15"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop offset="0%" stop-color="var(--boule-crust-top)" stop-opacity="0.92" />
+        <stop offset="52%" stop-color="var(--boule-crust-mid)" stop-opacity="0.64" />
+        <stop offset="88%" stop-color="var(--boule-crust-edge)" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="var(--boule-crust-edge)" stop-opacity="0" />
+      </radialGradient>
+      <!-- Extra-toasted blistered edge for the curled ear ridge -->
+      <linearGradient id="pm-ear-crust" x1="44" y1="4" x2="44" y2="25" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--boule-ear-tip)" />
+        <stop offset="52%" stop-color="var(--boule-crust-top)" />
+        <stop offset="100%" stop-color="var(--boule-crust-mid)" />
+      </linearGradient>
+    </defs>
+
+    <!-- Artisan scored sourdough boule (rises, forms ear & browns on scroll-in; click to re-bake) -->
+    <g class="boule" transform="translate(4, 24)">
+      <!-- Steam wisps rising out of the open ear -->
+      <g class="boule-steam">
+        <path
+          class="motif-steam s1"
+          d="M27 2c-4-7 5-12 1-19"
+          stroke="var(--color-accent)"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <path
+          class="motif-steam s2"
+          d="M44 -1c4-8-5-13-1-20"
+          stroke="var(--color-accent)"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <path
+          class="motif-steam s3"
+          d="M60 4c-3-6 4-11 1-17"
+          stroke="var(--color-accent)"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </g>
+
+      <!-- Rising & browning dome anchored to the crust base line (44, 51) -->
+      <g class="boule-dome">
+        <g clip-path="url(#pm-boule-clip)">
+          <!-- Pale floury proofing dough -->
+          <path
+            class="boule-dough"
+            d="M6 44c0-19 16-33 38-33s38 14 38 33c0 5-3 7-9 7H15c-6 0-9-2-9-7Z"
+            fill="var(--boule-dough)"
+          />
+          <!-- Mid-bake golden wash -->
+          <path
+            class="boule-gold"
+            d="M6 44c0-19 16-33 38-33s38 14 38 33c0 5-3 7-9 7H15c-6 0-9-2-9-7Z"
+            fill="url(#pm-boule-gold)"
+          />
+          <!-- Hearth-browned crust crown -->
+          <path
+            class="boule-crust"
+            d="M6 44c0-19 16-33 38-33s38 14 38 33c0 5-3 7-9 7H15c-6 0-9-2-9-7Z"
+            fill="url(#pm-boule-crust)"
+          />
+          <!-- Subtle flour dusting along the lower rim -->
+          <path
+            d="M12 48c12-3 52-3 64 0"
+            stroke="var(--boule-flour)"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            opacity="0.45"
+          />
+        </g>
+
+        <!-- Loaf dome ink outline -->
+        <path
+          d="M6 44c0-19 16-33 38-33s38 14 38 33c0 5-3 7-9 7H15c-6 0-9-2-9-7Z"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+
+        <!-- Initial closed score slash (visible on raw dough before the ear opens) -->
+        <path
+          class="raw-score"
+          d="M24 24c10-6 26-7 39-1"
+          stroke="var(--boule-score)"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+
+        <!-- Open pale-crumb belly revealed as the loaf springs -->
+        <g class="ear-belly">
+          <path
+            d="M22 25C32 14.5 51 13.5 65 21.5C54 29 34 30 22 25Z"
+            fill="var(--boule-crumb)"
+            stroke="var(--boule-score)"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <!-- Delicate oven-spring stretch lines inside the open crumb -->
+          <path
+            d="M33 21.8c5.5-2.2 13.5-2.4 20-0.8M36 25.2c4.5-1.2 11-1.2 16-0.2"
+            stroke="var(--boule-crumb-line)"
+            stroke-width="1.15"
+            stroke-linecap="round"
+            opacity="0.65"
+          />
+        </g>
+
+        <!-- Curled sourdough ear lip (peels upward above the crown & toasts dark brown!) -->
+        <g class="ear-flap">
+          <!-- Pale dough ear base -->
+          <path
+            d="M21 25C28 10.5 45.5 3.5 65.5 13C55 12.5 39 16 21 25Z"
+            fill="var(--boule-dough)"
+          />
+          <!-- Golden mid-bake ear -->
+          <path
+            class="ear-gold"
+            d="M21 25C28 10.5 45.5 3.5 65.5 13C55 12.5 39 16 21 25Z"
+            fill="var(--boule-gold-top)"
+          />
+          <!-- Dark-toasted caramelized ear ridge -->
+          <path
+            class="ear-crust"
+            d="M21 25C28 10.5 45.5 3.5 65.5 13C55 12.5 39 16 21 25Z"
+            fill="url(#pm-ear-crust)"
+          />
+          <!-- Crisp ink edge defining the curled ear silhouette -->
+          <path
+            d="M21 25C28 10.5 45.5 3.5 65.5 13C55 12.5 39 16 21 25Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <!-- Subtle blister highlight along the curled crest -->
+          <path
+            d="M34 10.4c6-2.3 13-2.4 19.5-0.4"
+            stroke="var(--boule-crumb)"
+            stroke-width="1.15"
+            stroke-linecap="round"
+            opacity="0.5"
+          />
+        </g>
+      </g>
+
+      <!-- Subtle crust base line (stays flat on the table as the loaf rises) -->
       <path
         d="M2 51h84"
         stroke="var(--color-rule)"
@@ -53,45 +179,203 @@
     </g>
 
     <!-- Connector dot -->
-    <circle cx="114" cy="54" r="2.5" fill="var(--color-rule)" />
+    <circle cx="105" cy="56" r="2.5" fill="var(--color-rule)" />
 
-    <!-- Tabletop polyhedral die + Udog marble -->
-    <g class="tabletop" transform="translate(132, 24)">
-      <!-- D20 / icosahedron silhouette -->
-      <g class="die">
-        <polygon
-          points="24,4 44,15 44,37 24,48 4,37 4,15"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linejoin="round"
+    <!-- Dealt tabletop cards (Silver: Amulet, Wingspan, Udog) + Udog marbles -->
+    <g class="tabletop">
+      <!-- Card 1: Purple crescent moon (Silver: Amulet) -->
+      <g class="motif-card" data-card="0" transform="translate(142, 50) rotate(-15)">
+        <rect
+          class="card-shadow"
+          x="-17"
+          y="-23"
+          width="34"
+          height="46"
+          rx="4.5"
+          fill="var(--card-shadow)"
+          transform="translate(2, 2.6)"
         />
-        <polygon
-          points="24,14 35,33 13,33"
-          stroke="var(--color-accent)"
-          stroke-width="1.9"
+        <rect
+          x="-17"
+          y="-23"
+          width="34"
+          height="46"
+          rx="4.5"
+          fill="var(--card-purple-fill)"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <rect
+          x="-12.5"
+          y="-18.5"
+          width="25"
+          height="37"
+          rx="2.5"
+          stroke="var(--card-purple-ink)"
+          stroke-opacity="0.55"
+          stroke-width="1.2"
+        />
+        <path
+          d="M3 -8a9 9 0 1 0 0 16 7 7 0 1 1 0-16Z"
+          fill="var(--card-yellow-light)"
+        />
+        <circle cx="-8.5" cy="-14" r="1.4" fill="var(--card-purple-ink)" />
+        <circle cx="8.5" cy="14" r="1.4" fill="var(--card-purple-ink)" />
+      </g>
+
+      <!-- Card 2: Marigold yellow feather/wing (Wingspan) -->
+      <g class="motif-card" data-card="1" transform="translate(171, 46) rotate(-2)">
+        <rect
+          class="card-shadow"
+          x="-17"
+          y="-23"
+          width="34"
+          height="46"
+          rx="4.5"
+          fill="var(--card-shadow)"
+          transform="translate(2, 2.6)"
+        />
+        <rect
+          x="-17"
+          y="-23"
+          width="34"
+          height="46"
+          rx="4.5"
+          fill="var(--card-yellow-fill)"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <rect
+          x="-12.5"
+          y="-18.5"
+          width="25"
+          height="37"
+          rx="2.5"
+          stroke="var(--card-yellow-ink)"
+          stroke-opacity="0.35"
+          stroke-width="1.2"
+        />
+        <path
+          d="M-7 8 C-5 -3, 1 -10, 9 -10 C7 -2, 3 5, -7 8 Z"
+          fill="var(--card-paper-fill)"
+          stroke="var(--card-yellow-ink)"
+          stroke-width="1.4"
           stroke-linejoin="round"
         />
         <path
-          d="M24 4v10M44 15l-9 18M4 15l9 18M44 37l-9-4M4 37l9-4M24 48l11-15M24 48L13 33"
+          d="M-7 8 L6 -7"
+          stroke="var(--card-yellow-ink)"
+          stroke-width="1.2"
+          stroke-linecap="round"
+        />
+        <circle cx="-8.5" cy="-14" r="1.4" fill="var(--card-yellow-ink)" />
+        <circle cx="8.5" cy="14" r="1.4" fill="var(--card-yellow-ink)" />
+      </g>
+
+      <!-- Card 3: Paper & accent diamond (Udog) -->
+      <g class="motif-card" data-card="2" transform="translate(199, 50) rotate(12)">
+        <rect
+          class="card-shadow"
+          x="-17"
+          y="-23"
+          width="34"
+          height="46"
+          rx="4.5"
+          fill="var(--card-shadow)"
+          transform="translate(2, 2.6)"
+        />
+        <rect
+          x="-17"
+          y="-23"
+          width="34"
+          height="46"
+          rx="4.5"
+          fill="var(--card-paper-fill)"
           stroke="currentColor"
-          stroke-opacity="0.45"
-          stroke-width="1.35"
-          stroke-linejoin="round"
+          stroke-width="1.8"
+        />
+        <rect
+          x="-12.5"
+          y="-18.5"
+          width="25"
+          height="37"
+          rx="2.5"
+          stroke="var(--color-rule)"
+          stroke-width="1.1"
+        />
+        <polygon points="0,-9 7,0 0,9 -7,0" fill="var(--color-accent)" />
+        <polygon points="-8.5,-16 -6.5,-13.5 -8.5,-11 -10.5,-13.5" fill="var(--color-accent)" />
+        <polygon points="8.5,11 10.5,13.5 8.5,16 6.5,13.5" fill="var(--color-accent)" />
+      </g>
+
+      <!-- Two wooden game marbles (Udog) -->
+      <g class="motif-marble" data-marble="0" transform="translate(240, 66)">
+        <circle cx="0" cy="0" r="7.2" fill="var(--color-paper)" stroke="var(--color-accent)" stroke-width="2" />
+        <path
+          d="M-3 -3a2.8 2.8 0 0 1 3.8-1"
+          stroke="var(--color-accent)"
+          stroke-width="1.45"
+          stroke-linecap="round"
         />
       </g>
-      <!-- Two wooden game marbles -->
-      <circle cx="64" cy="40" r="8" stroke="var(--color-accent)" stroke-width="2.1" />
-      <path d="M61 37a3 3 0 0 1 4-1" stroke="var(--color-accent)" stroke-width="1.6" stroke-linecap="round" />
-      <circle cx="77" cy="45" r="5" stroke="currentColor" stroke-width="1.8" />
+      <g class="motif-marble" data-marble="1" transform="translate(254, 70)">
+        <circle cx="0" cy="0" r="4.6" fill="var(--color-paper)" stroke="currentColor" stroke-width="1.75" />
+      </g>
     </g>
   </svg>
 </div>
 
 <style>
   .personal-motif {
+    /* Dark theme tokens */
+    --boule-dough: #383026;
+    --boule-gold-top: #df9f3c;
+    --boule-gold-mid: #b97723;
+    --boule-gold-base: #7a4b16;
+    --boule-crust-top: #a74c1c;
+    --boule-crust-mid: #853813;
+    --boule-crust-edge: #56230a;
+    --boule-ear-tip: #69280b;
+    --boule-crumb: #f6e0b3;
+    --boule-crumb-line: #b87c34;
+    --boule-flour: #f5f3ee;
+    --boule-score: #f5a623;
+
+    --card-purple-fill: #8c5ce6;
+    --card-purple-ink: #faf6ef;
+    --card-yellow-fill: #f0b829;
+    --card-yellow-light: #ffe07d;
+    --card-yellow-ink: #171206;
+    --card-paper-fill: #181d21;
+    --card-shadow: rgba(0, 0, 0, 0.48);
+
     margin-top: 1.5rem;
-    max-width: 14.5rem;
+    max-width: 18rem;
     color: var(--color-ink);
+  }
+
+  :global(:root[data-theme='light']) .personal-motif {
+    /* Light theme tokens */
+    --boule-dough: #efe4ce;
+    --boule-gold-top: #e3ab4b;
+    --boule-gold-mid: #d39237;
+    --boule-gold-base: #c27c28;
+    --boule-crust-top: #a8491b;
+    --boule-crust-mid: #bf6429;
+    --boule-crust-edge: #d89040;
+    --boule-ear-tip: #70280a;
+    --boule-crumb: #fbf0d5;
+    --boule-crumb-line: #c4853b;
+    --boule-flour: #faf6ef;
+    --boule-score: #7b2c10;
+
+    --card-purple-fill: #7d49b8;
+    --card-purple-ink: #faf6ef;
+    --card-yellow-fill: #eab02a;
+    --card-yellow-light: #fbd365;
+    --card-yellow-ink: #2b1d07;
+    --card-paper-fill: #fffdf8;
+    --card-shadow: rgba(24, 21, 18, 0.14);
   }
 
   .motif-svg {
@@ -101,13 +385,30 @@
     overflow: visible;
   }
 
+  .boule,
+  .tabletop {
+    cursor: pointer;
+  }
+
+  .boule-dome {
+    transform-origin: 44px 51px;
+  }
+
+  .ear-belly {
+    transform-origin: 43px 23px;
+  }
+
+  .ear-flap {
+    transform-origin: 43px 23px;
+  }
+
   .motif-steam {
     stroke-dasharray: 28;
     stroke-dashoffset: 28;
     opacity: 0;
   }
 
-  .personal-motif.in-view .motif-steam {
+  .personal-motif.baked .motif-steam {
     animation: motif-steam-rise 2.8s ease-in-out var(--d, 0ms) infinite;
   }
 
@@ -119,15 +420,6 @@
   }
   .personal-motif .s3 {
     --d: 900ms;
-  }
-
-  .die {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .personal-motif.in-view .die {
-    animation: die-settle 950ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
   }
 
   @keyframes motif-steam-rise {
@@ -150,49 +442,373 @@
     }
   }
 
-  @keyframes die-settle {
-    0% {
-      transform: translateY(-10px) rotate(-26deg);
-      opacity: 0.3;
-    }
-    65% {
-      transform: translateY(1px) rotate(4deg);
-      opacity: 1;
-    }
-    100% {
-      transform: none;
-      opacity: 1;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .motif-steam {
       stroke-dashoffset: 0;
       opacity: 0.45;
       animation: none !important;
     }
-    .die {
-      animation: none !important;
+    .boule,
+    .tabletop {
+      cursor: default;
     }
   }
 </style>
 
 <script>
   (() => {
-    const motif = document.querySelector('.personal-motif');
+    const motif = document.querySelector<HTMLElement>('.personal-motif');
     if (!motif) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      motif.classList.add('in-view');
+
+    const boule = motif.querySelector<SVGGElement>('.boule');
+    const bouleDome = motif.querySelector<SVGGElement>('.boule-dome');
+    const bouleGold = motif.querySelector<SVGPathElement>('.boule-gold');
+    const bouleCrust = motif.querySelector<SVGPathElement>('.boule-crust');
+    const rawScore = motif.querySelector<SVGPathElement>('.raw-score');
+    const earBelly = motif.querySelector<SVGGElement>('.ear-belly');
+    const earFlap = motif.querySelector<SVGGElement>('.ear-flap');
+    const earGold = motif.querySelector<SVGPathElement>('.ear-gold');
+    const earCrust = motif.querySelector<SVGPathElement>('.ear-crust');
+
+    const tabletop = motif.querySelector<SVGGElement>('.tabletop');
+    const cardEls = Array.from(motif.querySelectorAll<SVGGElement>('.motif-card'));
+    const marbleEls = Array.from(motif.querySelectorAll<SVGGElement>('.motif-marble'));
+
+    if (
+      cardEls.length !== 3 ||
+      !bouleDome ||
+      !bouleGold ||
+      !bouleCrust ||
+      !rawScore ||
+      !earBelly ||
+      !earFlap ||
+      !earGold ||
+      !earCrust
+    ) {
       return;
     }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    interface CardCfg {
+      startX: number;
+      startY: number;
+      endX: number;
+      endY: number;
+      startRot: number;
+      endRot: number;
+      overshootX: number;
+      overshootY: number;
+      overshootRot: number;
+    }
+
+    const cards: { el: SVGGElement; sh: SVGRectElement | null; cfg: CardCfg }[] = [
+      {
+        el: cardEls[0],
+        sh: cardEls[0].querySelector<SVGRectElement>('.card-shadow'),
+        cfg: {
+          startX: 222,
+          startY: -16,
+          endX: 142,
+          endY: 50,
+          startRot: 32,
+          endRot: -15,
+          overshootX: -8,
+          overshootY: 3,
+          overshootRot: -5,
+        },
+      },
+      {
+        el: cardEls[1],
+        sh: cardEls[1].querySelector<SVGRectElement>('.card-shadow'),
+        cfg: {
+          startX: 244,
+          startY: -18,
+          endX: 171,
+          endY: 46,
+          startRot: 28,
+          endRot: -2,
+          overshootX: -7,
+          overshootY: 4,
+          overshootRot: -4,
+        },
+      },
+      {
+        el: cardEls[2],
+        sh: cardEls[2].querySelector<SVGRectElement>('.card-shadow'),
+        cfg: {
+          startX: 260,
+          startY: -10,
+          endX: 199,
+          endY: 50,
+          startRot: 44,
+          endRot: 12,
+          overshootX: -6,
+          overshootY: 3,
+          overshootRot: 4,
+        },
+      },
+    ];
+
+    function clamp01(v: number) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function easeOutCubic(t: number) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function easeOutBack(t: number) {
+      const c1 = 1.45;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+
+    // ---- Sourdough Oven-Spring, Ear Curl & Browning ----
+    function applyBakeState(p: number) {
+      // 1. Oven spring rise: 0.00 -> 0.56 with soft organic puff
+      const riseT = clamp01(p / 0.56);
+      const riseEase = easeOutCubic(riseT);
+      const puff = Math.sin(riseT * Math.PI) * 0.024 * (1 - riseT * 0.5);
+      const scaleX = 0.93 + 0.07 * riseEase + puff * 0.6;
+      const scaleY = 0.67 + 0.33 * riseEase + puff;
+      bouleDome!.style.transform = `scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`;
+
+      // 2. Ear splits open & curls upward during oven spring (0.16 -> 0.62)
+      const earT = clamp01((p - 0.16) / 0.46);
+      const earEase = earT > 0 ? easeOutBack(earT) : 0;
+      const bellyEase = easeOutCubic(earT);
+
+      // Raw score line fades as the open ear replaces it
+      rawScore!.setAttribute('opacity', (1 - clamp01(earT * 2.2)).toFixed(2));
+
+      // Pale crumb belly expands out from the slash
+      earBelly!.setAttribute('opacity', clamp01(earT * 2.6).toFixed(2));
+      earBelly!.style.transform = `scale(${(0.84 + 0.16 * bellyEase).toFixed(3)}, ${(0.12 + 0.88 * bellyEase).toFixed(3)})`;
+
+      // Curled ear flap peels upward with a slight springy lift
+      const earLiftY = (1 - earEase) * 4.2;
+      const earScaleY = 0.18 + 0.82 * earEase;
+      const earRot = (1 - earEase) * 6;
+      earFlap!.setAttribute('opacity', clamp01(earT * 3).toFixed(2));
+      earFlap!.style.transform = `translateY(${earLiftY.toFixed(2)}px) rotate(${earRot.toFixed(2)}deg) scaleY(${earScaleY.toFixed(3)})`;
+
+      // 3. Golden mid-bake warmth (0.30 -> 0.72)
+      const goldT = easeOutCubic(clamp01((p - 0.3) / 0.42));
+      bouleGold!.setAttribute('opacity', goldT.toFixed(2));
+      earGold!.setAttribute('opacity', goldT.toFixed(2));
+
+      // 4. Deep hearth-browned crust & extra-toasted ear edge (0.50 -> 1.00)
+      const crustT = easeOutCubic(clamp01((p - 0.5) / 0.5));
+      bouleCrust!.setAttribute('opacity', crustT.toFixed(2));
+      // Ear tip browns slightly earlier & richer than the rest of the dome
+      const earCrustT = easeOutCubic(clamp01((p - 0.44) / 0.5));
+      earCrust!.setAttribute('opacity', earCrustT.toFixed(2));
+    }
+
+    // ---- Card Deal & Slap ----
+    function evalCardDeal(t: number, cfg: CardCfg) {
+      const slapAt = 0.64;
+      if (t <= 0) {
+        return {
+          x: cfg.startX,
+          y: cfg.startY,
+          rot: cfg.startRot,
+          scale: 1.24,
+          shDx: 10,
+          shDy: 14,
+          shOp: 0,
+          op: 0,
+        };
+      }
+
+      const op = Math.min(1, t / 0.14);
+      const slideX = cfg.endX + cfg.overshootX;
+      const slideY = cfg.endY + cfg.overshootY;
+
+      if (t < slapAt) {
+        const u = t / slapAt;
+        const e = 1 - Math.pow(1 - u, 2.3);
+        const x = cfg.startX + (slideX - cfg.startX) * e;
+        const y = cfg.startY + (slideY - cfg.startY) * e - Math.sin(u * Math.PI) * 10;
+        const rot = cfg.startRot + (cfg.endRot + cfg.overshootRot - cfg.startRot) * e;
+        const scale = 1.24 - 0.24 * Math.pow(u, 1.5);
+        const alt = 1 - Math.pow(u, 1.5);
+        return {
+          x,
+          y,
+          rot,
+          scale,
+          shDx: 2 + alt * 9,
+          shDy: 2.6 + alt * 11,
+          shOp: 0.28 + (1 - alt) * 0.56,
+          op,
+        };
+      }
+
+      const u = (t - slapAt) / (1 - slapAt);
+      const e = 1 - Math.pow(1 - u, 3);
+      return {
+        x: slideX + (cfg.endX - slideX) * e,
+        y: slideY + (cfg.endY - slideY) * e,
+        rot: cfg.endRot + cfg.overshootRot - cfg.overshootRot * e,
+        scale: 1 - Math.sin(u * Math.PI) * 0.025 * (1 - u),
+        shDx: 2,
+        shDy: 2.6,
+        shOp: 0.85,
+        op,
+      };
+    }
+
+    function applyCard(
+      item: { el: SVGGElement; sh: SVGRectElement | null },
+      st: ReturnType<typeof evalCardDeal>,
+    ) {
+      item.el.setAttribute('opacity', st.op.toFixed(2));
+      item.el.setAttribute(
+        'transform',
+        `translate(${st.x.toFixed(2)}, ${st.y.toFixed(2)}) rotate(${st.rot.toFixed(2)}) scale(${st.scale.toFixed(3)})`,
+      );
+      if (item.sh) {
+        item.sh.setAttribute('transform', `translate(${st.shDx.toFixed(1)}, ${st.shDy.toFixed(1)})`);
+        item.sh.setAttribute('opacity', st.shOp.toFixed(2));
+      }
+    }
+
+    function applyMarbles(dx1: number, dx2: number) {
+      if (marbleEls[0]) {
+        marbleEls[0].setAttribute(
+          'transform',
+          `translate(${(240 + dx1).toFixed(2)}, 66) rotate(${(dx1 * 8).toFixed(1)})`,
+        );
+      }
+      if (marbleEls[1]) {
+        marbleEls[1].setAttribute(
+          'transform',
+          `translate(${(254 + dx2).toFixed(2)}, 70) rotate(${(dx2 * 12).toFixed(1)})`,
+        );
+      }
+    }
+
+    let bakeRaf: number | undefined;
+    let dealRaf: number | undefined;
+
+    function settleImmediate() {
+      if (bakeRaf !== undefined) {
+        cancelAnimationFrame(bakeRaf);
+        bakeRaf = undefined;
+      }
+      if (dealRaf !== undefined) {
+        cancelAnimationFrame(dealRaf);
+        dealRaf = undefined;
+      }
+      applyBakeState(1);
+      cards.forEach((c) => applyCard(c, evalCardDeal(1, c.cfg)));
+      applyMarbles(0, 0);
+      motif?.classList.add('baked');
+    }
+
+    function playBake() {
+      if (reducedMotion.matches) {
+        settleImmediate();
+        return;
+      }
+      if (bakeRaf !== undefined) cancelAnimationFrame(bakeRaf);
+      motif?.classList.remove('baked');
+      const duration = 1750;
+      const start = performance.now();
+      let steamStarted = false;
+
+      function tick(now: number) {
+        const p = clamp01((now - start) / duration);
+        applyBakeState(p);
+
+        if (!steamStarted && p >= 0.72) {
+          steamStarted = true;
+          motif?.classList.add('baked');
+        }
+
+        if (p < 1) {
+          bakeRaf = requestAnimationFrame(tick);
+        } else {
+          bakeRaf = undefined;
+        }
+      }
+
+      bakeRaf = requestAnimationFrame(tick);
+    }
+
+    function playDeal() {
+      if (reducedMotion.matches) {
+        settleImmediate();
+        return;
+      }
+      if (dealRaf !== undefined) cancelAnimationFrame(dealRaf);
+      const duration = 1050;
+      const start = performance.now();
+
+      function tick(now: number) {
+        const p = clamp01((now - start) / duration);
+        cards.forEach((c, i) => {
+          const delay = i * 0.16;
+          const dur = 0.62;
+          const t = clamp01((p - delay) / dur);
+          applyCard(c, evalCardDeal(t, c.cfg));
+        });
+
+        let m1dx = 0;
+        let m2dx = 0;
+        if (p > 0.68) {
+          const u = clamp01((p - 0.68) / 0.32);
+          m1dx = Math.sin(u * Math.PI) * 3.2 * Math.exp(-u * 1.3);
+          m2dx = Math.sin(Math.max(0, u - 0.08) * Math.PI) * 4.8 * Math.exp(-u * 1.0);
+        }
+        applyMarbles(m1dx, m2dx);
+
+        if (p < 1) {
+          dealRaf = requestAnimationFrame(tick);
+        } else {
+          dealRaf = undefined;
+        }
+      }
+
+      dealRaf = requestAnimationFrame(tick);
+    }
+
+    if (reducedMotion.matches) {
+      settleImmediate();
+      return;
+    }
+
+    // Start flat/unbaked dough + undealt cards until scrolled into view
+    applyBakeState(0);
+    cards.forEach((c) => applyCard(c, evalCardDeal(0, c.cfg)));
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        motif.classList.add('in-view');
         observer.disconnect();
+        playBake();
+        setTimeout(playDeal, 180);
       },
-      { threshold: 0.45 },
+      { threshold: 0.35 },
     );
+
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        observer.disconnect();
+        settleImmediate();
+      }
+    });
+
+    boule?.addEventListener('click', () => {
+      if (!reducedMotion.matches) playBake();
+    });
+
+    tabletop?.addEventListener('click', () => {
+      if (!reducedMotion.matches) playDeal();
+    });
+
     observer.observe(motif);
   })();
 </script>
