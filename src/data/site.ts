@@ -102,11 +102,11 @@ export const site = {
         'Built .NET and Oracle 9i/10g subscription and document-distribution software across a six-dimensional matrix, wrote a custom C# ADO.NET provider for Documentum’s Java COM API, and automated workflows saving thousands of engineering man-hours.',
     },
     {
-      id: 'koolwired-imap',
-      eyebrow: 'Open Source & Infra · .NET / FreeBSD',
-      title: 'Koolwired.IMAP & early infrastructure ventures',
+      id: 'email-and-infra',
+      eyebrow: 'Mail & Infra · Postfix / Dovecot / .NET',
+      title: 'Email internals, switch telemetry & Koolwired.IMAP',
       summary:
-        'Wrote a fully managed open-source C# IMAP client library featured in Scott Hanselman’s Weekly Source Code, while building Houston wireless portals, consulting for SSL.com and IEA, and operating FreeBSD-directory-listed data center colocation.',
+        'Went deep on how email actually works—writing Koolwired.IMAP (a managed C# IMAP library featured in Scott Hanselman’s Weekly Source Code), building a custom web frontend for Postfix and Dovecot mail servers, and polling switch SNMP in ColdFusion to track per-customer colocation traffic.',
       proof: {
         label: 'Featured in Scott Hanselman’s Weekly Source Code #4',
         href: 'https://www.hanselman.com/blog/the-weekly-source-code-4',
@@ -125,9 +125,9 @@ export const site = {
     {
       name: 'K2 Colocation',
       period: 'Earlier',
-      role: 'Colocation & Infrastructure',
+      role: 'Colocation & Mail Infrastructure',
       summary:
-        'Data center colocation, dedicated servers, and BSD-friendly managed network hosting.',
+        'Data center colocation, dedicated servers, and FreeBSD-directory-listed hosting—built ColdFusion SNMP polling for per-customer switch traffic accounting and a custom web frontend over Postfix and Dovecot.',
     },
     {
       name: 'KoolWired Solutions',
