@@ -147,7 +147,7 @@ export const site = {
   stack: [
     { category: 'Languages', items: 'TypeScript / C# / Python / SQL' },
     { category: 'Web & APIs', items: 'NestJS / Angular / React / SFCC / Modern CSS' },
-    { category: 'Cloud & Data', items: 'Azure / Kubernetes / Synapse & Spark / Debian / Cloudflare / Docker' },
+    { category: 'Cloud & Data', items: 'PostgreSQL / Azure / Kubernetes / Synapse & Spark / Debian / Cloudflare / Docker' },
     { category: 'AI & Agents', items: 'Hermes / Hindsight / Agent memory & workflows' },
     { category: 'Enterprise', items: 'OneStream / Hyperion EPM / Power BI / Headless Commerce' },
   ] satisfies StackGroup[],
