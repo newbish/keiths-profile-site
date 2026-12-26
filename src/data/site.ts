@@ -106,7 +106,7 @@ export const site = {
       eyebrow: 'Mail & Infra · Postfix / Dovecot / .NET',
       title: 'Email internals, switch telemetry & Koolwired.IMAP',
       summary:
-        'Went deep on how email actually works—writing Koolwired.IMAP (a managed C# IMAP library featured in Scott Hanselman’s Weekly Source Code) and building a custom customer dashboard over Postfix, Dovecot, and ColdFusion SNMP switch polling for per-customer colocation traffic.',
+        'Went deep on how email actually works—writing Koolwired.IMAP (a managed C# IMAP library featured in Scott Hanselman’s Weekly Source Code) and building a custom customer dashboard backed by PostgreSQL on FreeBSD over Postfix, Dovecot, and ColdFusion SNMP switch polling.',
       proof: {
         label: 'Featured in Scott Hanselman’s Weekly Source Code #4',
         href: 'https://www.hanselman.com/blog/the-weekly-source-code-4',
@@ -127,7 +127,7 @@ export const site = {
       period: 'Earlier',
       role: 'Colocation & Mail Infrastructure',
       summary:
-        'Data center colocation, dedicated servers, and FreeBSD-directory-listed hosting—built a custom customer dashboard in ColdFusion with SNMP switch polling for per-customer traffic tracking and Postfix/Dovecot email management.',
+        'Data center colocation, dedicated servers, and FreeBSD-directory-listed hosting—built a custom customer dashboard in ColdFusion backed by PostgreSQL with SNMP switch polling for per-customer traffic and Postfix/Dovecot email management.',
     },
     {
       name: 'KoolWired Solutions',
