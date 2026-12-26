@@ -116,7 +116,7 @@ export const site = {
   companies: [
     {
       name: 'Tevpro',
-      period: 'Now',
+      period: '2016–Now',
       role: 'Co-Managing Partner & Head of Engineering',
       summary:
         'Custom software engineering, legacy modernization, headless commerce, EPM, and production AI workflows.',
@@ -124,7 +124,7 @@ export const site = {
     },
     {
       name: 'K2 Colocation',
-      period: 'Earlier',
+      period: '2005–2011',
       role: 'Colocation & Mail Infrastructure',
       summary:
         'Data center colocation, dedicated servers, and FreeBSD-directory-listed hosting—built a custom customer dashboard in ColdFusion backed by PostgreSQL with SNMP switch polling for per-customer traffic and Postfix/Dovecot email management.',
@@ -138,7 +138,7 @@ export const site = {
     },
     {
       name: 'Immix Technology',
-      period: '2000–2006',
+      period: '2000–2004',
       role: 'Custom Web Systems & Hosting',
       summary:
         'Built dynamic ASP and ColdFusion web apps, custom e-business sites, and virtual, dedicated, and colocation hosting—from early web design to application servers.',
