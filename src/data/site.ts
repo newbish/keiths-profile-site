@@ -137,9 +137,9 @@ export const site = {
     {
       name: 'KoolWired Solutions',
       period: '2004–2013',
-      role: 'IT Consulting & .NET Engineering',
+      role: 'Wireless, IT Consulting & .NET Engineering',
       summary:
-        'Houston business IT consulting, network architecture, hosting, disaster recovery, and custom .NET software. Transitioned out in 2012 and officially exited in 2013.',
+        'Houston wireless networks and captive portals, business IT consulting, hosting, disaster recovery, and custom .NET software. Transitioned out in 2012 and officially exited in 2013.',
     },
     {
       name: 'Immix Technology',
