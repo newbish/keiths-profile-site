@@ -692,8 +692,22 @@
 
     let bakeRaf: number | undefined;
     let dealRaf: number | undefined;
+    let bakeDelayTimer: ReturnType<typeof setTimeout> | undefined;
+    let dealDelayTimer: ReturnType<typeof setTimeout> | undefined;
+
+    function clearPendingTimers() {
+      if (bakeDelayTimer !== undefined) {
+        clearTimeout(bakeDelayTimer);
+        bakeDelayTimer = undefined;
+      }
+      if (dealDelayTimer !== undefined) {
+        clearTimeout(dealDelayTimer);
+        dealDelayTimer = undefined;
+      }
+    }
 
     function settleImmediate() {
+      clearPendingTimers();
       if (bakeRaf !== undefined) {
         cancelAnimationFrame(bakeRaf);
         bakeRaf = undefined;
@@ -713,9 +727,13 @@
         settleImmediate();
         return;
       }
+      if (bakeDelayTimer !== undefined) {
+        clearTimeout(bakeDelayTimer);
+        bakeDelayTimer = undefined;
+      }
       if (bakeRaf !== undefined) cancelAnimationFrame(bakeRaf);
       motif?.classList.remove('baked');
-      const duration = 1750;
+      const duration = 2900;
       const start = performance.now();
       let steamStarted = false;
 
@@ -743,23 +761,27 @@
         settleImmediate();
         return;
       }
+      if (dealDelayTimer !== undefined) {
+        clearTimeout(dealDelayTimer);
+        dealDelayTimer = undefined;
+      }
       if (dealRaf !== undefined) cancelAnimationFrame(dealRaf);
-      const duration = 1050;
+      const duration = 1750;
       const start = performance.now();
 
       function tick(now: number) {
         const p = clamp01((now - start) / duration);
         cards.forEach((c, i) => {
-          const delay = i * 0.16;
-          const dur = 0.62;
+          const delay = i * 0.21;
+          const dur = 0.54;
           const t = clamp01((p - delay) / dur);
           applyCard(c, evalCardDeal(t, c.cfg));
         });
 
         let m1dx = 0;
         let m2dx = 0;
-        if (p > 0.68) {
-          const u = clamp01((p - 0.68) / 0.32);
+        if (p > 0.74) {
+          const u = clamp01((p - 0.74) / 0.26);
           m1dx = Math.sin(u * Math.PI) * 3.2 * Math.exp(-u * 1.3);
           m2dx = Math.sin(Math.max(0, u - 0.08) * Math.PI) * 4.8 * Math.exp(-u * 1.0);
         }
@@ -788,10 +810,16 @@
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        playBake();
-        setTimeout(playDeal, 180);
+        bakeDelayTimer = setTimeout(() => {
+          bakeDelayTimer = undefined;
+          playBake();
+          dealDelayTimer = setTimeout(() => {
+            dealDelayTimer = undefined;
+            playDeal();
+          }, 650);
+        }, 450);
       },
-      { threshold: 0.35 },
+      { threshold: 0.6 },
     );
 
     reducedMotion.addEventListener('change', () => {
