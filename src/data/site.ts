@@ -143,10 +143,10 @@ export const site = {
     },
     {
       name: 'Immix Technology',
-      period: 'Early 2000s',
-      role: 'Web Design & Hosting',
+      period: '2000–2006',
+      role: 'Custom Web Systems & Hosting',
       summary:
-        'Full-service web design and hosting firm helping Houston organizations get online in the early web era.',
+        'Built dynamic ASP and ColdFusion web apps, custom e-business sites, and virtual, dedicated, and colocation hosting—from early web design to application servers.',
     },
   ] satisfies Company[],
   stack: [
