@@ -10,6 +10,7 @@ on:
 permissions:
   contents: read
   deployments: write
+  pull-requests: write
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -36,6 +37,103 @@ jobs:
 
       - name: Build static site
         run: npm run build
+
+      - name: Deploy PR preview to Cloudflare Workers
+        id: preview
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        uses: cloudflare/wrangler-action@v3
+        env:
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.json
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: versions upload --preview-alias pr-${{ github.event.pull_request.number }}
+
+      - name: Comment PR preview link
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        env:
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.json
+          DEPLOYMENT_URL: ${{ steps.preview.outputs.deployment-url }}
+          COMMAND_OUTPUT: ${{ steps.preview.outputs.command-output }}
+        with:
+          script: |
+            const fs = require('fs');
+
+            let aliasUrl = '';
+            let versionUrl = '';
+
+            const outPath = process.env.WRANGLER_OUTPUT_FILE_PATH;
+            if (outPath && fs.existsSync(outPath)) {
+              const lines = fs.readFileSync(outPath, 'utf8').split(/\r?\n/).filter(Boolean);
+              for (const line of lines) {
+                try {
+                  const entry = JSON.parse(line);
+                  if (entry.preview_alias_url) aliasUrl = entry.preview_alias_url;
+                  if (entry.preview_url) versionUrl = entry.preview_url;
+                } catch {
+                  // Ignore non-JSON lines.
+                }
+              }
+            }
+
+            if (!aliasUrl && !versionUrl) {
+              const raw = `${process.env.DEPLOYMENT_URL || ''}\n${process.env.COMMAND_OUTPUT || ''}`;
+              const urls = [...new Set(raw.match(/https:\/\/[^\s"'<>]+\.workers\.dev[^\s"'<>]*/g) || [])];
+              aliasUrl = urls.find((u) => u.includes(`pr-${context.payload.pull_request.number}-`)) || urls[0] || '';
+              versionUrl = urls.find((u) => u !== aliasUrl) || '';
+            }
+
+            const primaryUrl = aliasUrl || versionUrl;
+            if (!primaryUrl) {
+              core.warning('Could not determine Cloudflare preview URL from wrangler output.');
+              return;
+            }
+
+            const prNumber = context.payload.pull_request.number;
+            const sha = (context.payload.pull_request.head.sha || context.sha).slice(0, 7);
+            const marker = '<!-- cloudflare-preview-url -->';
+            const lines = [
+              marker,
+              `### Preview deployed`,
+              '',
+              `- **Preview URL:** ${primaryUrl}`,
+            ];
+            if (versionUrl && versionUrl !== primaryUrl) {
+              lines.push(`- **Commit URL (\`${sha}\`):** ${versionUrl}`);
+            } else {
+              lines.push(`- **Commit:** \`${sha}\``);
+            }
+            const body = lines.join('\n');
+
+            const { owner, repo } = context.repo;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner,
+              repo,
+              issue_number: prNumber,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
 
       - name: Deploy to Cloudflare Workers
         if: github.event_name != 'pull_request'

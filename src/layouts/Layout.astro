@@ -105,8 +105,22 @@ const personSchema = {
 
     <header class="site-header wrap">
       <a class="wordmark" href="/" aria-label="Keith Kikta, home">
-        <img class="dark-only" src="/favicon.svg" alt="" width="40" height="40" />
-        <img class="light-only" src="/favicon-light.svg" alt="" width="40" height="40" />
+        <svg
+          class="brand-mark"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="7 11 49.5 42"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M7 11h7.5v42H7V11Zm10.5 21L34 11h9L26.5 32 43 53h-9L17.5 32Z"
+            fill="currentColor"
+          />
+          <path
+            d="M31 32 47.5 11h9L40 32l16.5 21h-9L31 32Z"
+            fill="var(--color-accent)"
+          />
+        </svg>
         <span>{site.name}</span>
       </a>
 
