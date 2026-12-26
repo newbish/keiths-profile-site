@@ -71,7 +71,7 @@ export const site = {
       eyebrow: 'Enterprise · Modernization',
       title: 'Legacy migrations without the big-bang rewrite',
       summary:
-        'Moved critical Windows Server, Microsoft Access, and older backend apps into containerized Linux, Docker, TypeScript, NestJS, and Angular stacks—keeping teams shipping while the floor changes underneath.',
+        'Moved critical Windows Server, Microsoft Access, and older backend apps into containerized Debian Linux, Docker, TypeScript, NestJS, and Angular stacks—keeping teams shipping while the floor changes underneath.',
       proof: {
         label: 'Windows to Linux/Docker migration guide',
         href: 'https://tevpro.com/blog/moving-angular-nestjs-from-windows-server-to-linux-docker',
@@ -152,7 +152,7 @@ export const site = {
   stack: [
     { category: 'Languages', items: 'TypeScript / C# / Python / SQL' },
     { category: 'Web & APIs', items: 'NestJS / Angular / React / Modern CSS' },
-    { category: 'Infrastructure', items: 'Cloudflare / Linux / Docker / FreeBSD / Azure' },
+    { category: 'Infrastructure', items: 'Debian / Cloudflare / Docker / FreeBSD / Azure' },
     { category: 'AI & Agents', items: 'Hermes / Hindsight / Agent memory & workflows' },
     { category: 'Enterprise', items: 'OneStream / Hyperion EPM / Headless Commerce' },
   ] satisfies StackGroup[],
